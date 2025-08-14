@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Revolt x Gemini Live (Demo)</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 2rem; }
+      .card { max-width: 780px; margin: 0 auto; padding: 1rem 1.25rem; border: 1px solid #e5e7eb; border-radius: 16px; box-shadow: 0 10px 24px rgba(0,0,0,0.05); }
+      .row { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+      button { padding: .75rem 1rem; border-radius: 12px; border: 1px solid #1111; background: #111; color: #fff; cursor: pointer; font-weight: 600; }
+      button.ghost { background: #fff; color: #111; }
+      .light { color: #6b7280; font-size: .9rem; }
+      .log { background: #0b1020; color: #e5e7eb; padding: .75rem; border-radius: 10px; height: 180px; overflow: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px;}
+      .tx { white-space: pre-wrap; }
+      .bubble { background: #f0f4ff; padding: .5rem .75rem; border-radius: 12px; margin: .5rem 0; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Rev (Gemini Live)</h1>
+      <p class="light">Click Start, speak naturally, and interrupt whenever you want — the model will barge-in.</p>
+      <div class="row">
+        <button id="start">Start</button>
+        <button id="stop" class="ghost">Stop</button>
+        <button id="mute" class="ghost">Mute AI</button>
+        <input id="prompt" placeholder="Custom system prompt (optional)" style="flex:1; padding:.65rem .75rem; border-radius:10px; border:1px solid #e5e7eb;" />
+      </div>
+      <div class="row" style="margin-top:.75rem;">
+        <input id="utter" placeholder="Type to send as user text (Enter)" style="flex:1; padding:.65rem .75rem; border-radius:10px; border:1px solid #e5e7eb;" />
+      </div>
+      <h3>Transcript</h3>
+      <div id="transcript" class="tx"></div>
+      <h3>Debug</h3>
+      <div id="log" class="log"></div>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
